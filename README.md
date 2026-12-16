@@ -34,3 +34,15 @@ This is a front-end demo. Results stay in the same browser on the same device. T
 - Add secure parent PIN/account and multi-device syncing
 - Add printable weekly progress reports and study goals
 - Add more practice modes and topic-specific revision
+
+## Recent family learning features
+- South African calendar-based holiday closure screen for the listed 2026–2027 public holidays.
+- Christmas break closure from 26–31 December 2026; public holidays are also treated as closure days.
+- Learning-day streak foundation: weekends and public holidays are excluded from missed-day penalties.
+- Student weekly-test tab-leave incidents are recorded for parent review; a parent can approve a retake.
+- Grade 2 Reading Academy with letter sounds, phonics blending, read-along speech and a simple comprehension activity.
+
+## Important status and limitations
+These additions currently use browser localStorage/sessionStorage. They do **not** sync between devices, and a parent only sees records saved in the same browser profile. The holiday screen is a front-end display, not secure server-side blocking; a static GitHub Pages site cannot guarantee that pages or files are inaccessible. The calendar list is maintained in code and is not an automatic live government-calendar feed.
+
+Supabase has not yet been connected. Genuine live parent tracking, shared accounts, secure parent approvals, cross-device streaks, server-enforced holiday closure, reliable assessment records, and student-specific data isolation still require a Supabase project, database tables, authentication, and Row Level Security. Do not treat the current browser-only demo as a secure school records system.
