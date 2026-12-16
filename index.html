@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My School Work and Me | Grade 5 Learning Hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="logo">M</div><div><strong>My School Work and Me</strong><small>Grade 5 Learning Hub</small></div></div>
+<nav><button class="navbtn active" data-view="student">Student</button><button class="navbtn" data-view="parent">Parent Dashboard</button></nav></header>
+<main>
+<section class="welcome"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>Learn. Improve. <span>Grow.</span></h1><p>Practice school subjects, track your progress, and discover what to work on next.</p></div><div class="streak"><div class="star">★</div><div><b id="points">0 points</b><small>Practice points earned</small></div></div></section>
+<section id="studentView">
+<div class="stats"><article><small>Quizzes completed</small><h2 id="completed">0</h2><span>Keep practicing</span></article><article><small>Average score</small><h2 id="average">—</h2><span>Across your quizzes</span></article><article><small>Topics to revisit</small><h2 id="needsWork">0</h2><span>Under 70% so far</span></article></div>
+<h2 class="section-title">Choose a subject</h2><div class="subjects" id="subjects"></div>
+<div class="panel"><div><h2>My learning progress</h2><p>Every quiz helps you see what you understand and what to practice next.</p></div><div id="progressBars"></div></div>
+</section>
+<section id="parentView" class="hidden">
+<div class="parent-intro"><div><p class="eyebrow">FAMILY PROGRESS VIEW</p><h2>Parent dashboard</h2><p>Review completed practice, scores, and topics that may need more support.</p></div><span class="demo-tag">DEMO PROFILE</span></div>
+<div class="stats"><article><small>Practice completed</small><h2 id="pCompleted">0</h2><span>Quiz attempts</span></article><article><small>Overall average</small><h2 id="pAverage">—</h2><span>All subjects</span></article><article><small>Needs extra practice</small><h2 id="pNeeds">0</h2><span>Topics below 70%</span></article></div>
+<div class="panel"><h2>Subject overview</h2><div id="parentSubjects"></div></div>
+<div class="panel"><h2>Recent quiz results</h2><div id="history"><p class="empty">No quiz results yet. Complete a quiz in Student view to see results here.</p></div></div>
+<div class="panel"><h2>Topics to practice next</h2><div id="weakTopics"><p class="empty">Your practice results will show suggestions here.</p></div></div>
+<p class="privacy">This starter demo stores results in this browser only. It does not have secure parent/student accounts or a cloud database.</p>
+</section>
+</main>
+<footer>My School Work and Me • Free Grade 5 practice demo <span>Built to help learning, not replace your teacher.</span></footer>
+<div class="modal hidden" id="quizModal"><div class="quizbox"><button class="close" id="closeQuiz">×</button><div id="quizContent"></div></div></div>
+<script src="app.js"></script>
+</body></html>
