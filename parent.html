@@ -21,4 +21,4 @@ function hash(p,s){return crypto.subtle.digest("SHA-256",new TextEncoder().encod
 $("passwordForm").onsubmit=async function(e){e.preventDefault();var msg=$("passwordMsg"),u=$("studentSelect").value,p=$("newPass").value,c=$("confirmPass").value,a=parse(ACCOUNT,"{}");msg.className="msg";if(p!==c){msg.textContent="The passwords do not match.";msg.classList.add("error");return}if(!a.students||!a.students[u]){msg.textContent="Student account not found.";msg.classList.add("error");return}var salt=crypto.randomUUID();a.students[u].salt=salt;a.students[u].hash=await hash(p,salt);localStorage.setItem(ACCOUNT,JSON.stringify(a));$("passwordForm").reset();msg.textContent="Password updated for "+a.students[u].name+"."};
 renderIncidents();renderHistory();
 })();
-</script></body></html>
+</script><script src="site-rules.js"></script></body></html>
