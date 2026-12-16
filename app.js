@@ -25,3 +25,9 @@ function nextQuestion(){if(answers[qIndex]===undefined)return;if(qIndex<active.q
 function closeModal(){$("quizModal").classList.add("hidden");}
 document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("studentView").classList.toggle("hidden",b.dataset.view!=="student");$("parentView").classList.toggle("hidden",b.dataset.view!=="parent");});
 $("closeQuiz").onclick=closeModal;renderSubjects();renderStats();
+/* Local demo profile only; this is not secure online authentication. */
+const savedProfile=JSON.parse(sessionStorage.getItem('schoolWorkMeProfile')||'null');
+function enterApp(profile){sessionStorage.setItem('schoolWorkMeProfile',JSON.stringify(profile));$('signInScreen').classList.add('hidden');$('appShell').classList.remove('hidden');$('profileName').textContent=profile.name+' · '+(profile.role==='parent'?'Parent':'Student');document.querySelector('[data-view="parent"]').classList.toggle('hidden',profile.role!=='parent');if(profile.role==='parent'){document.querySelector('[data-view="parent"]').click();}else{document.querySelector('[data-view="student"]').click();}}
+$('signInForm').addEventListener('submit',e=>{e.preventDefault();const name=$('displayName').value.trim();if(!name){$('displayName').focus();return;}const role=document.querySelector('input[name="role"]:checked').value;enterApp({name,role});});
+$('signOut').addEventListener('click',()=>{sessionStorage.removeItem('schoolWorkMeProfile');$('appShell').classList.add('hidden');$('signInScreen').classList.remove('hidden');$('displayName').value='';document.querySelector('input[name="role"][value="student"]').checked=true;});
+if(savedProfile&&savedProfile.name&&savedProfile.role){enterApp(savedProfile);}
