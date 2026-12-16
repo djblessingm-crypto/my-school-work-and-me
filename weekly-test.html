@@ -27,4 +27,4 @@ function store(incomplete){if(!active)return;let score=0;if(!incomplete)banks[ac
 $("nextQuestion").onclick=()=>{if(answers[index]===undefined){$("quizMessage").textContent="Choose an answer before continuing.";return}index++;show()};$("finishTest").onclick=()=>{if(answers[index]===undefined){$("quizMessage").textContent="Choose an answer before submitting.";return}store(false)};$("cancelTest").onclick=()=>{if(confirm("Exit this assessment? It will be recorded for parent review."))store(true)};
 document.addEventListener("visibilitychange",()=>{if(active&&document.hidden)store(true)});window.addEventListener("pagehide",()=>{if(active)store(true)});render();
 })();
-</script></body></html>
+</script><script src="site-rules.js"></script></body></html>
