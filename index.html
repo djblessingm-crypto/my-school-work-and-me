@@ -6,8 +6,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<section id="signInScreen" class="auth-screen"><div class="auth-card"><div class="auth-mark">M</div><p class="eyebrow auth-eyebrow">WELCOME TO YOUR LEARNING SPACE</p><h1>My School Work<br><span>and Me</span></h1><p class="auth-copy">A little progress every day makes a big difference.</p><form id="signInForm"><label for="displayName">Your name</label><input id="displayName" type="text" maxlength="35" placeholder="Enter your name" required autocomplete="name"><label>I'm signing in as</label><div class="role-options"><label class="role-choice"><input type="radio" name="role" value="student" checked><span><b>Student</b><small>Practice and track my learning</small></span></label><label class="role-choice"><input type="radio" name="role" value="parent"><span><b>Parent</b><small>Review learning progress</small></span></label></div><button class="primary auth-submit" type="submit">Continue to dashboard <span>→</span></button></form><p class="auth-note">Simple local demo sign-in. Your profile is saved only in this browser; this is not a secure online account.</p></div></section>
+<div id="appShell" class="hidden">
 <header class="topbar"><div class="brand"><div class="logo">M</div><div><strong>My School Work and Me</strong><small>Grade 5 Learning Hub</small></div></div>
-<nav><button class="navbtn active" data-view="student">Student</button><button class="navbtn" data-view="parent">Parent Dashboard</button></nav></header>
+<nav><button class="navbtn active" data-view="student">Student</button><button class="navbtn" data-view="parent">Parent Dashboard</button><span class="profile-name" id="profileName"></span><button class="signout-btn" id="signOut">Sign out</button></nav></header>
 <main>
 <section class="welcome"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>Learn. Improve. <span>Grow.</span></h1><p>Practice school subjects, track your progress, and discover what to work on next.</p></div><div class="streak"><div class="star">★</div><div><b id="points">0 points</b><small>Practice points earned</small></div></div></section>
 <section id="studentView">
@@ -26,5 +28,6 @@
 </main>
 <footer>My School Work and Me • Free Grade 5 practice demo <span>Built to help learning, not replace your teacher.</span></footer>
 <div class="modal hidden" id="quizModal"><div class="quizbox"><button class="close" id="closeQuiz">×</button><div id="quizContent"></div></div></div>
+</div>
 <script src="app.js"></script>
 </body></html>
