@@ -54,7 +54,7 @@
    box.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>decide(b.dataset.approve,"restart-approved"));
    box.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>decide(b.dataset.review,"reviewed"));
  }
- function decide(id,status){let list=JSON.parse(localStorage.getItem(INCIDENTS)||"[]");let x=list.find(v=>v.id===id);if(x){x.status=status;x.reviewedAt=new Date().toISOString();localStorage.setItem(INCIDENTS,JSON.stringify(list));renderIncidents()}}
+ function decide(id,status){let list=JSON.parse(localStorage.getItem(INCIDENTS)||"[]");let x=list.find(v=>v.id===id);if(x){x.status=status;x.reviewedAt=new Date().toISOString();if(status==="restart-approved"){let all=JSON.parse(localStorage.getItem("weeklyTestResults")||"{}");let d=new Date(),y=d.getFullYear(),start=new Date(y,0,1),w=Math.ceil((((d-start)/86400000)+start.getDay()+1)/7),wk=y+"-W"+String(w).padStart(2,"0");if(all[wk])delete all[wk][x.subject];localStorage.setItem("weeklyTestResults",JSON.stringify(all));}localStorage.setItem(INCIDENTS,JSON.stringify(list));renderIncidents()}}
  function closureScreen(){
    const s=localDate(),reason=holidayName(s)|| (christmasClosed(s)?"Christmas holiday closure":null);
    if(!reason)return;
