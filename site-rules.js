@@ -37,7 +37,7 @@
  function renderStreak(){
    let u=current(),el=document.getElementById("streakSummary");if(!el||!u)return;
    if(u.role==="parent"){
-     el.innerHTML=["Blessing","Bethel"].map(n=>{let v=streakFor(n.toLowerCase());return '<article class="list"><b>'+n+'</b><p>Current: '+v.current+' • Longest: '+v.longest+' • Learning days: '+v.total+'</p></article>'}).join("");
+     let accounts={};try{accounts=JSON.parse(localStorage.getItem("familyAccounts")||"{}")}catch{};let students=Object.values(accounts.students||{});el.innerHTML=["Blessing","Bethel"].map(n=>{let s=students.find(x=>(x.name||"").toLowerCase()===n.toLowerCase());let v=streakFor(s?.username||n.toLowerCase());return '<article class="list"><b>'+n+'</b><p>Current: '+v.current+' • Longest: '+v.longest+' • Learning days: '+v.total+'</p></article>'}).join("");
      return;
    }
    let v=streakFor(profileKey());el.innerHTML='<b>'+v.current+' learning-day streak</b><p>Longest: '+v.longest+' • Total learning days: '+v.total+'</p><small>Weekends and public holidays do not break your streak.</small>';
