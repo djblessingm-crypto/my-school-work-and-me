@@ -35,8 +35,12 @@
    return {current:active,longest,total:recorded.filter(d=>!isWeekend(d)&&!closure(d)).length,days};
  }
  function renderStreak(){
-   let u=current(),el=document.getElementById("streakSummary");if(!el||!u||u.role!=="student")return;
-   let s=streakFor(profileKey());el.innerHTML='<b>'+s.current+' learning-day streak</b><p>Longest: '+s.longest+' • Total learning days: '+s.total+'</p><small>Weekends and public holidays do not break your streak.</small>';
+   let u=current(),el=document.getElementById("streakSummary");if(!el||!u)return;
+   if(u.role==="parent"){
+     el.innerHTML=["Blessing","Bethel"].map(n=>{let v=streakFor(n.toLowerCase());return '<article class="list"><b>'+n+'</b><p>Current: '+v.current+' • Longest: '+v.longest+' • Learning days: '+v.total+'</p></article>'}).join("");
+     return;
+   }
+   let v=streakFor(profileKey());el.innerHTML='<b>'+v.current+' learning-day streak</b><p>Longest: '+v.longest+' • Total learning days: '+v.total+'</p><small>Weekends and public holidays do not break your streak.</small>';
  }
  function addIncident(subject,reason){
    let list=[];try{list=JSON.parse(localStorage.getItem(INCIDENTS)||"[]")}catch{}
